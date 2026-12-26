@@ -1,0 +1,24 @@
+MAGICNOTE - installazione su Android
+1. Crea un repository su GitHub (es. magicnote) e carica nella radice tutti i file di questo zip.
+2. Settings > Pages > Deploy from a branch > main > / (root).
+3. Apri il link in Chrome sul telefono e scegli menu > Aggiungi a schermata Home > Installa.
+4. Avvia l'app dall'icona. Dopo il primo avvio funziona anche offline.
+
+AGGIORNAMENTI
+Carica su GitHub i file modificati e aumenta il numero in version.js, nello stesso commit.
+Al primo avvio con internet l'app scarica la nuova versione e si ricarica da sola.
+Impostazioni, immagini e disegni restano salvati, separati da quelle di Magicard.
+
+I TUOI DISEGNI
+In Disegni premi "Crea il file disegni.json" e carica quel file nella radice del repository, accanto a index.html.
+Non serve cambiare version.js: i disegni compaiono dal secondo avvio con internet.
+
+LE TUE HOME
+In Le mie Home salva la Home con un nome, premi "Crea il file home.json" e caricalo nello stesso posto.
+Poi la scegli da quell'elenco su qualsiasi telefono.
+
+Gli zip degli aggiornamenti non contengono disegni.json e home.json, quindi non li sovrascrivono.
+
+Carte: Vector Playing Cards di Byron Knoll, pubblico dominio.
+Caratteri con licenza SIL Open Font License 1.1: Sora, Caveat (penna.woff2), Patrick Hand, Indie Flower, Dancing Script.
+Caratteri con licenza Apache 2.0: Permanent Marker, Special Elite.
