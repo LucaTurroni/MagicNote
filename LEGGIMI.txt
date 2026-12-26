@@ -14,11 +14,12 @@ In Disegni premi "Crea il file disegni.json" e carica quel file nella radice del
 Non serve cambiare version.js: i disegni compaiono dal secondo avvio con internet.
 
 LE TUE HOME
-In Le mie Home salva la Home con un nome, premi "Crea il file home.json" e caricalo nello stesso posto.
+In Salva la mia Home salva la Home con un nome, premi "Crea il file home.json" e caricalo nello stesso posto.
 Poi la scegli da quell'elenco su qualsiasi telefono.
 
 Gli zip degli aggiornamenti non contengono disegni.json e home.json, quindi non li sovrascrivono.
 
+Altri componenti, licenza MIT: heic2any (Alex Corvi, include libheif, LGPL), UTIF.js (Photopea), pako (MIT e Zlib).
 Carte: Vector Playing Cards di Byron Knoll, pubblico dominio.
 Caratteri con licenza SIL Open Font License 1.1: Sora, Caveat (penna.woff2), Patrick Hand, Indie Flower, Dancing Script.
 Caratteri con licenza Apache 2.0: Permanent Marker, Special Elite.
