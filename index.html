@@ -745,7 +745,7 @@ const TEXTS={
 const DEF={wpMode:'preset',wp:'alba',color:'#1d2a3a',zoom:100,offX:0,offY:0,lum:100,blur:0,wpMove:false,stay:true,
   pm:['make','make','make'],shotBar:[4,4,4],shotT:[100,100,0,0,100,100,0,0,100,100,0,0],items:null,cols:4,rows:6,c2:4,r2:6,c3:4,r3:6,dkN:4,padT:8,padX:12,icoS:60,icoR:32,labels:true,labS:12.5,labC:'auto',icoSt:'colori',tint:'#62dcff',wop:100,dots:'punti',dockBg:false,nav:'btn',nbOrd:'l',nbSt:'lin',nbS:20,nbG:84,nbH:46,nbC:'auto',nbBg:'no',nbO:90,splash:true,
   barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,barOp:100,wifi:true,signal:true,net:false,pct:true,real:true,bt:false,mute:false,alarm:false,
-  zA:[true,true],zV:[52,86],zS:[64,86],zVal:'4',zLay:'grid',zOV:[13,1,2,3,4,5,6,7,8,9,10,11,12],zOS:['H','D','C','S'],vib:false,lib:[],icHide:[],icPack:'',edZ:true,
+  zA:[true,true],zV:[52,86],zS:[64,86],zRef:[{t:8,i:60,d:1,p:1,r:6},{t:8,i:60,d:1,p:1,r:6}],zVal:'4',zLay:'grid',zOV:[13,1,2,3,4,5,6,7,8,9,10,11,12],zOS:['H','D','C','S'],vib:false,lib:[],icHide:[],icPack:'',edZ:true,
   notes:null,nTitle:'Note',nTheme:'chiaro',nAcc:'#3e7bfa',nCols:2,nChips:true,nDates:true,nPin:true,
   mTitle:'Previsione',mTxt:true,mImg:'carta',mPos:'bottom',mIAl:'c',mW:66,mIR:0,mRad:14,mSh:true,mGap:0,fxIn:'subito',durIn:.5,mPrev:'title',mSel:'',mCur:'',mv:{},mFake:'Da rileggere più tardi',mTitO:false,
   mPre:'persona',mText:TEXTS.persona[1],mFmt:'norm',mFont:'roboto',mWhere:'tutto',mFs:17,mAl:'left',mKs:100,mBold:false,mUnd:false,mHi:false,mHiC:'#ffe45c',mKc:'auto',mKcC:'#3e7bfa',mQ:'Regina',mJ:'Jack',
@@ -758,6 +758,7 @@ function mig(o){
   if(o.nav==='gest'&&o.nbOrd===undefined)o.nav='btn';   // i pulsanti di Android arrivano con la 1.0.2
   if(o.c2===undefined&&o.cols!==undefined){o.c2=o.c3=o.dkN=o.cols;o.r2=o.r3=o.rows??6}   // dalla 1.0.4 ogni schermata ha la sua griglia
   if(o.icoSt)o.icoSt='colori';if(o.mImg==='disegno')o.mTxt=false;
+  if(o.zA&&!o.zRef){const q={t:o.padT??8,i:o.icoS??60,d:+((o.dkN??4)>0),p:+(o.dots!=='niente')};o.zRef=[{...q,r:o.rows||6},{...q,r:6}]}   // dalla 1.0.7 le zone non seguono più Schermate
   if(o.pm&&!o.shotT)o.shotT=[...DEF.shotT];return o;
 }
 const KEY='magicnote';
@@ -770,7 +771,7 @@ let upHs=false;   // la Home in uso non aveva modifiche prima dell'aggiornamento
 async function loadSettings(){
   let j=null;try{j=localStorage.getItem(KEY)}catch{}
   if(!j)try{j=await get('set')}catch{}
-  try{const o=JSON.parse(j||'{}');if(o.cols!==undefined&&o.c2===undefined&&o.hp){S={...structuredClone(DEF),...o};upHs=S.hs===hSig(HSET.filter(k=>!HNEW.includes(k)))}S={...structuredClone(DEF),...mig(o)}}catch{}
+  try{const o=JSON.parse(j||'{}');if(o.hp&&HNEW.some(k=>o[k]===undefined)){S={...structuredClone(DEF),...o};upHs=S.hs===hSig(HSET.filter(k=>o[k]!==undefined||!HNEW.includes(k)))}S={...structuredClone(DEF),...mig(o)}}catch{}
   if(S.mShow){S.mTxt=S.mShow!=='img';S.mImg=S.mShow==='text'?'no':'carta';delete S.mShow}   // impostazioni della 1.0.0
   for(const l of S.lib)l.u??='i'+l.id+Math.random().toString(36).slice(2,8);
   S.items=S.items||START();S.notes=S.notes||NOTES.map((n,i)=>({id:i+1,on:true,pin:false,...n}));
@@ -999,27 +1000,24 @@ function met(){
 function geo(p){
   const m=met();if(p){const n=p===1?S.c2:S.c3,R=p===1?S.r2:S.r3;return{n,x0:S.padX,cw:(412-2*S.padX)/n,rh:(m.bot-m.top)/R,y0:m.top,lo:0,hi:R-1,base:0}}
   const[a,b]=region(0),n=+S.zVal,nr=12/n,rh=(b-a)/nr,base=Math.max(0,S.rows-nr),y0=a-base*rh;
-  return{n,x0:0,cw:412/n,rh,y0,base,lo:base,hi:Math.max(base,Math.floor((m.bot-y0+rh*.25)/rh)-1)}}
+  return{n,x0:0,cw:412/n,rh,y0,base,lo:base,hi:Math.max(base+nr-1,Math.floor((m.bot-y0+rh*.25)/rh)-1)}}
 // Con molte colonne anche i nomi rimpiccioliscono.
 const labZ=p=>Math.min(S.labS,Math.max(8,geo(p).cw*.15));
 const labH=()=>S.labels?6+S.labS*1.25:0;
 // Centro della casella, bordo alto dell'icona e misura: in una casella piccola l'icona si riduce.
 function cell(p,c,r){const g=geo(p),z=Math.max(12,Math.min(S.icoS,g.cw-6,g.rh-labH()-5));return[g.x0+(c+.5)*g.cw,g.y0+r*g.rh+(g.rh-z-labH())/2,z]}
 // Zone nascoste: sulla 1 il Re occupa tutto lo spazio sopra la griglia, sulla 2 i quattro semi.
-// Sulla 2 i confini cadono sempre tra un'icona e l'altra, con qualunque numero di righe e colonne.
-const near=(v,L)=>L.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,L[0]);
+// Le zone di selezione si cambiano solo in Griglie: righe, colonne, barra e misure scelte in Schermate non le spostano.
+// In posizione automatica contano le misure annotate in zRef quando è stata scelta, non quelle di adesso.
+const refNow=p=>({t:S.padT,i:S.icoS,d:+(S.dkN>0),p:+(S.dots!=='niente'),r:p?S.r2:S.rows});
 function region(p){
-  const m=met();if(p===0)return S.zA[0]?[m.top+(S.rows-3)*m.rh,m.bot]:S.zV.map(v=>v*m.h/100);
-  const g=geo(1),L=Array.from({length:S.r2+1},(_,i)=>g.y0+i*g.rh);
-  if(S.zA[1]){const k=S.zLay==='riga'?4*Math.max(1,Math.round(S.r2/9)):2*Math.max(1,Math.round(S.r2/6));return[L[Math.max(0,S.r2-k)],m.bot]}
-  const[a,b]=S.zS.map(v=>v*m.h/100),A=near(a,[m.bar,...L.slice(0,-1)]);return[A,near(b,[...L,m.h].filter(y=>y>A+Math.max(40,g.rh*.9)))??m.h]}
-function cuts(a,b,n,L){                                       // divide a…b in n parti, sui bordi delle caselle quando bastano
-  const W=Array.from({length:n-1},(_,i)=>a+(b-a)*(i+1)/n),I=L.filter(v=>v>a+4&&v<b-4),C=I.length?W.map(w=>near(w,I)):W;return[a,...(new Set(C).size===n-1?C:W),b]}
+  const h=HU();if(!S.zA[p])return S[p?'zS':'zV'].map(v=>v*h/100);
+  const q=S.zRef[p],a=h*S.barH/100+h*q.t/200,b=h-NAVH()-(q.d?q.i+34:6)-(q.p?24:4),k=p?S.zLay==='riga'?4*Math.max(1,Math.round(q.r/9)):2*Math.max(1,Math.round(q.r/6)):3;
+  return[a+Math.max(0,q.r-k)*(b-a)/q.r,b]}
 function zones(p){
   if(p>1)return[];const m=met(),[a,b]=region(p),Z=[],O=p?S.zOS:S.zOV,add=(i,x,y,w,h)=>Z.push({v:O[i],i,x,y,w,h});
   if(p===0){add(0,0,m.bar,412,Math.max(20,a-m.bar));const n=+S.zVal,w=412/n,h=(b-a)/(12/n);for(let i=0;i<12;i++)add(i+1,i%n*w,a+(i/n|0)*h,w,h)}
-  else{const g=geo(1),l=S.zLay,X=cuts(0,412,l==='col'?4:l==='riga'?1:2,Array.from({length:S.c2+1},(_,i)=>g.x0+i*g.cw)),Y=cuts(a,b,l==='col'?1:l==='riga'?4:2,Array.from({length:S.r2+1},(_,i)=>g.y0+i*g.rh)),n=X.length-1;
-    for(let i=0;i<4;i++){const c=i%n,r=i/n|0;add(i,X[c],Y[r],X[c+1]-X[c],Y[r+1]-Y[r])}}
+  else{const n={col:4,riga:1}[S.zLay]||2,w=412/n,h=(b-a)/(4/n);for(let i=0;i<4;i++)add(i,i%n*w,a+(i/n|0)*h,w,h)}
   return Z;
 }
 // Fuori dalle zone vale la più vicina: c'è sempre una carta.
@@ -1538,8 +1536,8 @@ sfondo:['Sfondo e barre',`<div class="seg n3" role="radiogroup" aria-label="Cosa
   +box('Misure',R('nbS','Grandezza',12,32)+R('nbG','Distanza',45,100,1,'%')+R('nbH','Altezza della barra',32,64),'nav=btn')
   +box('Colori','<div class="duo">'+X('nbC','Pulsanti',{auto:'Automatico','#fff':'Bianco','#17191d':'Nero'})+X('nbBg','Sfondo',{no:'Trasparente',velo:'Velato',nero:'Nero',bianco:'Bianco'})+'</div>'+R('nbO','Opacità',20,100,1,'%'),'nav=btn')+'</div>'],
 schermate:['Schermate','<div class="s3" id="pSchermate"></div><p class="lgd"><i></i>Righe e colonne<i class="z"></i>Dove parte il dito</p>',
-  `<p class="lead" style="margin-top:4px">Tocca una schermata per mettere icone e widget. Qui sotto regoli la griglia: le schermate cambiano subito.</p>`
-  +box('Righe e colonne',`<div class="gq"><strong>1. Valore</strong><p class="mut">Fissa: servono 13 caselle per i valori.</p></div><div class="gq"><strong>2. Seme</strong>${ST('c2','Colonne',1,12)}${ST('r2','Righe',1,14)}<p class="miss" id="schS" hidden>Con così poche caselle un'icona copre più semi: ne servono almeno 2 per riga e 2 per colonna.</p></div><div class="gq"><strong>3. Note</strong>${ST('c3','Colonne',1,12)}${ST('r3','Righe',1,14)}</div><div class="gq"><strong>Barra in basso</strong>${ST('dkN','Icone',0,10)}</div><p class="miss" id="schN" hidden></p>`)
+  `<p class="lead" style="margin-top:4px">Tocca una schermata per mettere icone e widget. Qui sotto regoli la griglia delle icone, in bianco. Le zone gialle restano ferme: si cambiano in Griglie.</p>`
+  +box('Righe e colonne',`<div class="gq"><strong>1. Valore</strong><p class="mut">Fissa: servono 13 caselle per i valori.</p></div><div class="gq"><strong>2. Seme</strong>${ST('c2','Colonne',1,12)}${ST('r2','Righe',1,14)}<p class="miss" id="schS" aria-live="polite" hidden></p></div><div class="gq"><strong>3. Note</strong>${ST('c3','Colonne',1,12)}${ST('r3','Righe',1,14)}</div><div class="gq"><strong>Barra in basso</strong>${ST('dkN','Icone',0,10)}</div><p class="miss" id="schN" hidden></p>`)
   +box('Icone',R('icoS','Grandezza',30,76)+R('icoR','Angoli',0,50,1,'%')+G('labels','Mostra i nomi')+`<div data-if="labels">${R('labS','Dimensione dei nomi',9,16,.5)}${X('labC','Colore dei nomi',{auto:'Automatico','#fff':'Bianco','#17191d':'Nero'})}</div>`)
   +box('Spazi e dettagli',R('padX','Margine ai lati',0,34)+R('padT','Spazio in alto',0,40)+X('dots','Indicatore di pagina',{punti:'Puntini',linea:'Linea',niente:'Nessuno'})+G('dockBg','Sfondo dietro la barra in basso')+R('wop','Opacità dei widget',10,100,1,'%'))
   +B('goPrev','Anteprima: guarda come scorrono','pri" style="width:100%;margin-top:18px')+B('rstI','Ripristina icone e widget','" style="width:100%;margin-top:10px')],
@@ -1553,7 +1551,7 @@ icopack:['Importa da un pack','',
   '<div id="pkH"><p class="lead">Apri il file .apk o .zip di un pack e scegli le icone da tenere. Un\'app web non può leggere i pack già installati: serve il file.</p><div class="icA"><a class="btn" href="https://search.f-droid.org/?q=icon+pack" target="_blank" rel="noopener">Scarica da F-Droid</a><a class="btn" href="https://play.google.com/store/search?q=icon%20pack&c=apps" target="_blank" rel="noopener">Cerca sul Play Store</a></div><p class="lead">F-Droid dà direttamente il file .apk. Il Play Store installa il pack senza darti il file.</p></div>'
   +B('pkO','Apri il file di un pack','try" style="width:100%')+'<p class="lead" id="pkT"></p><input class="inp" id="pkQ" type="search" placeholder="Cerca nel pack" aria-label="Cerca nel pack"><div class="icg sel" id="pkL" style="margin-top:16px"></div>'+B('pkM','Mostra altre','" style="width:100%;margin-top:14px')+'<div class="stk">'+B('pkA','Aggiungi','pri" style="width:100%')+'</div>'],
 griglie:['Griglie','<div class="seg" role="radiogroup" aria-label="Quale griglia"><label><input type="radio" name="gp" value="0" checked><span>1. Valore</span></label><label><input type="radio" name="gp" value="1"><span>2. Seme</span></label></div>',
-  '<p class="lead">Trascina le maniglie azzurre. Icone e caselle restano sempre allineate. Tocca due caselle per scambiarle.</p><div id="gz"></div><p id="gzT" class="lead" aria-live="polite"></p><div class="lays" id="lays" role="radiogroup" aria-label="Disposizione"></div>'
+  '<p class="lead">Trascina le maniglie azzurre. Le zone cambiano solo da qui. Vicino al bordo di una riga di icone la maniglia si aggancia. Tocca due caselle per scambiarle.</p><div id="gz"></div><p id="gzT" class="lead" aria-live="polite"></p><div class="lays" id="lays" role="radiogroup" aria-label="Disposizione"></div>'
   +'<div class="duo">'+B('gzA','Posizione automatica')+B('gzF','Tutto lo schermo')+'</div>'+B('gzO','Rimetti l\'ordine originale','" style="width:100%;margin-top:10px')
   +B('goPrev2','Prova con l\'anteprima','pri" style="width:100%;margin-top:18px')
   +MORE('Durante il trucco',G('stay','Schermo sempre acceso')+G('vib','Vibrazione leggera a scelta registrata')+'<p class="mut" style="margin-top:10px">Conta il punto in cui appoggi il dito per scorrere. Fuori dalle caselle vale la più vicina.</p>')],
@@ -1702,8 +1700,8 @@ document.querySelectorAll('[data-tok]').forEach(b=>b.onclick=()=>{const t=docume
 /* ---------- Home salvate ----------
    PRE: salvate sul telefono (del = nascosta), BPRE: incluse nell'app con home.json. A parità di id vince quella del telefono. */
 const HNAME='home.json',PRE={},BPRE={};let hPrev=null;
-const HSET=['wpMode','wp','color','zoom','offX','offY','lum','blur','wpMove','pm','shotBar','shotT','items','cols','rows','c2','r2','c3','r3','dkN','padT','padX','icoS','icoR','labels','labS','labC','icoSt','tint','wop','dots','dockBg','nav','nbOrd','nbSt','nbS','nbG','nbH','nbC','nbBg','nbO','splash','barH','size','padL','padR','dy','pos','col','bstyle','bat','barOp','wifi','signal','net','pct','real','bt','mute','alarm','zA','zV','zS','zVal','zLay','zOV','zOS'];
-const HNEW=['c2','r2','c3','r3','dkN'];
+const HSET=['wpMode','wp','color','zoom','offX','offY','lum','blur','wpMove','pm','shotBar','shotT','items','cols','rows','c2','r2','c3','r3','dkN','padT','padX','icoS','icoR','labels','labS','labC','icoSt','tint','wop','dots','dockBg','nav','nbOrd','nbSt','nbS','nbG','nbH','nbC','nbBg','nbO','splash','barH','size','padL','padR','dy','pos','col','bstyle','bat','barOp','wifi','signal','net','pct','real','bt','mute','alarm','zRef','zA','zV','zS','zVal','zLay','zOV','zOS'];
+const HNEW=['c2','r2','c3','r3','dkN','zRef'];
 const homes=()=>Object.values({...BPRE,...PRE}).filter(p=>!p.del).sort((a,b)=>a.name.localeCompare(b.name,'it'));
 const hSig=(K=HSET)=>{const t=JSON.stringify(K.map(k=>S[k]))+(S.hf||'');let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h};
 async function snap(id,name){                                // fotografia della Home attuale, immagini comprese
@@ -1761,7 +1759,7 @@ function readHomes(o){
   for(const p of o.presets){
     if(!word(p?.id)||!p.id||typeof p.name!=='string'||!p.set)continue;const set={},files={},ids=new Set();mig(p.set);
     for(const k of HSET){const v=p.set[k],d=DEF[k];if(k==='items')continue;set[k]=Array.isArray(d)?Array.isArray(v)&&v.length===d.length&&v.every((x,i)=>typeof x===typeof d[i]&&(typeof x!=='number'||num(x)))&&(k==='pm'?v.every(x=>x==='make'||x==='shot'):k==='zOV'||k==='zOS'?[...v].sort().join()===[...d].sort().join():true)?[...v]:[...d]:typeof v===typeof d&&(typeof v==='string'?(hex(d)?hex(v):word(v)):typeof v==='boolean'||num(v))?v:d}
-    set.cols=set.cols===5?5:4;for(const[k,a,b]of[['c2',1,12],['c3',1,12],['r2',1,14],['r3',1,14],['dkN',0,10]])set[k]=Math.max(a,Math.min(b,Math.round(set[k])));set.rows=[5,6,7].includes(set.rows)?set.rows:6;
+    set.cols=set.cols===5?5:4;set.zRef=[0,1].map(p=>{const q=set.zRef?.[p]||{},n=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;return{t:n(q.t,0,40,8),i:n(q.i,20,90,60),d:q.d?1:0,p:q.p?1:0,r:Math.round(n(q.r,p?1:4,14,6))}});for(const[k,a,b]of[['c2',1,12],['c3',1,12],['r2',1,14],['r3',1,14],['dkN',0,10]])set[k]=Math.max(a,Math.min(b,Math.round(set[k])));set.rows=[5,6,7].includes(set.rows)?set.rows:6;
     const items=[],app=i=>({id:i.id,k:'app',g:i.g,n:String(i.n??'').slice(0,24),b:i.b,bd:num(i.bd)?i.bd:0,...(i.raw?{raw:1}:{})}),good=i=>i&&Number.isInteger(i.id)&&!ids.has(i.id)&&APPS[i.g]&&hex(i.b);for(const i of Array.isArray(p.set.items)?p.set.items.slice(0,200):[]){
       if(!i||!Number.isInteger(i.id)||ids.has(i.id)||![0,1,2,'d'].includes(i.p))continue;let q;
       if(i.k==='app'&&Number.isInteger(i.c)&&Number.isInteger(i.r)&&good(i)){q={...app(i),p:i.p,c:i.c,r:i.r,...(i.note===1&&!items.some(x=>x.note)?{note:1}:{})};if(Array.isArray(i.dir)&&!q.note){ids.add(i.id);q.dir=[];for(const c of i.dir.slice(0,9))if(good(c)){ids.add(c.id);q.dir.push(app(c))}if(q.dir.length<2)q=null}}
@@ -1865,12 +1863,12 @@ const V={
     const L=homes(),c=L.find(p=>p.id===S.hp);$('vPreset').textContent='';if(L.length)L.slice(0,2).forEach(p=>phone($('vPreset'),72,homeThumb(p)));else phone($('vPreset'),w,homeEl());
     $('sPreset').textContent=L.length?c?`In uso: ${c.name}`:L.length===1?'1 salvata':L.length+' salvate':'Ancora da salvare';
     $('sSfondo').textContent={preset:WALL[S.wp],photo:'La mia foto',color:'Colore'}[S.wpMode];const n=S.pm.filter(x=>x==='shot').length;$('sSchermate').textContent=n?`${n} con immagine`:'Valore, seme, note';
-    $('sGriglie').textContent=S.zA.every(Boolean)?'Allineate alle icone':'Regolate da te';$('sNote').textContent=`${S.notes.filter(x=>x.on).length} note`;
+    $('sGriglie').textContent=S.zA.every(Boolean)?'Posizione automatica':'Regolate da te';$('sNote').textContent=`${S.notes.filter(x=>x.on).length} note`;
     const ms=missSk(),m=mode();$('sMagica').textContent=m==='disegno'&&ms?`Mancano ${ms} disegni`:{testo:'Testo',tc:'Testo e carta',carta:'Carta',disegno:'I miei disegni'}[m];$('sMagica').classList.toggle('miss',m==='disegno'&&ms>0);
   },
   sfondo(){document.querySelectorAll('[data-sf]').forEach(e=>e.hidden=+e.dataset.sf!==sT);$('sfA').hidden=sT>0;const sb=$('sfB');sb.hidden=!sT;if(sT){sb.textContent='';const k=sb.clientWidth/412,s=homeEl();s.style.transformOrigin='0 0';s.style.transform=`translateY(${sT===2?sb.clientHeight-HU()*k:0}px) scale(${k})`;s.inert=true;sb.append(s);return}
     $('pSfondo').textContent='';phone($('pSfondo'),116,homeEl());$('wps').querySelectorAll('label').forEach(l=>{const s=l.children[1],k=l.firstChild.value;if(!s.style.backgroundImage)s.style.backgroundImage=`url(${drawWall(k,150,242).toDataURL('image/jpeg',.85)})`})},
-  schermate(){const h=$('pSchermate');h.textContent='';['1. Valore','2. Seme','3. Note'].forEach((t,p)=>{const b=document.createElement('button');b.type='button';b.dataset.ep=p;b.setAttribute('aria-label',`Modifica schermata ${t}`);phone(b,Math.min(112,(Math.min(innerWidth,560)-56)/3-6,innerHeight*.31/ratio),homeEl({page:p})).firstChild.append(gridEl(p));b.append(Object.assign(document.createElement('strong'),{textContent:t}));h.append(b)});const n=S.items.filter(i=>i.k==='app'&&i.c<0).length;$('schN').hidden=!n;$('schS').hidden=S.pm[1]==='shot'||!(S.zLay==='grid'?S.c2<2||S.r2<2:S.zLay==='col'?S.c2<4:S.r2<4);$('schS').textContent=`Con così poche caselle un'icona copre più semi. ${S.zLay==='grid'?'Servono almeno 2 righe e 2 colonne':S.zLay==='col'?'Servono almeno 4 colonne':'Servono almeno 4 righe'}.`;$('schN').textContent=n===1?'1 icona non ci sta più: resta da parte e torna se aumenti le caselle.':`${n} icone non ci stanno più: restano da parte e tornano se aumenti le caselle.`},
+  schermate(){const h=$('pSchermate');h.textContent='';['1. Valore','2. Seme','3. Note'].forEach((t,p)=>{const b=document.createElement('button');b.type='button';b.dataset.ep=p;b.setAttribute('aria-label',`Modifica schermata ${t}`);phone(b,Math.min(112,(Math.min(innerWidth,560)-56)/3-6,innerHeight*.31/ratio),homeEl({page:p})).firstChild.append(gridEl(p));b.append(Object.assign(document.createElement('strong'),{textContent:t}));h.append(b)});const n=S.items.filter(i=>i.k==='app'&&i.c<0).length;$('schN').hidden=!n;const zn=zoneNote();$('schS').hidden=!zn;$('schS').textContent=zn;$('schN').textContent=n===1?'1 icona non ci sta più: resta da parte e torna se aumenti le caselle.':`${n} icone non ci stanno più: restano da parte e tornano se aumenti le caselle.`},
   griglie:()=>drawGz(),
   icolib:()=>drawLib(),icopack:()=>drawPack(),
   preset(){$('pPreset').textContent='';[0,1,2].forEach(p=>phone($('pPreset'),84,homeEl({page:p})));drawHomes()},
@@ -2358,6 +2356,11 @@ function fitW(w,at){
     for(const x of X){if(x<x0||x>x1||Math.abs(x-at.x)>W/2)continue;for(const y of Y){if(y<y0||y>y1||Math.abs(y-at.y)>H/2)continue;const q=Math.hypot(x-at.x,y-at.y);if(q<d&&!O.some(([l,t,r,u])=>x+W/2>l+1&&x-W/2<r-1&&y+H/2>t+1&&y-H/2<u-1)){d=q;b={x:Math.round(x/4.12*10)/10,y:Math.round(y/m.h*1000)/10,s}}}}
     if(b)return b}
   return null}
+// Zone del seme senza niente sopra, o icone a metà tra due semi: solo un avviso, la scelta resta all'utente.
+function zoneNote(){
+  if(S.pm[1]==='shot')return'';const Z=zones(1),I=S.items.filter(i=>i.p===1&&!(i.c<0)),B=busyBox(1),hit=(z,b)=>Math.max(0,Math.min(z.x+z.w,b[2])-Math.max(z.x,b[0]))*Math.max(0,Math.min(z.y+z.h,b[3])-Math.max(z.y,b[1])),ar=b=>(b[2]-b[0])*(b[3]-b[1]);
+  const E=Z.filter(z=>!B.some(b=>hit(z,b)>.3*Math.min(ar(b),z.w*z.h))).sort((a,b)=>a.i-b.i),X=B.filter((b,n)=>I[n].k==='app'&&Z.filter(z=>hit(z,b)>.2*ar(b)).length>1).length;
+  return[E.length?`${E.length===1?'Zona scoperta':'Zone scoperte'}: ${E.map(z=>SYM[z.v]+'\uFE0E').join(' ')}. Puoi lasciar${E.length===1?'la':'le'} così o metterci un widget.`:'',X?X===1?'1 icona sta tra due semi.':`${X} icone stanno tra due semi.`:''].filter(Boolean).join(' ')}
 $('addW').onclick=()=>widSheet();
 function widSheet(at=null){
   const no=new Set(at?Object.keys(WID).filter(k=>!fitW(newW(k),at)):[]);if(no.size===Object.keys(WID).length)return toast('Qui non c\'è spazio per un widget: libera qualche casella o premi in un altro punto.');wAt=at;
@@ -2585,16 +2588,16 @@ function drawGz(){
   [a,b].forEach((y,i)=>{const t=mk('gh','<b></b>');t.dataset.h=i;t.style.top=y*k+'px';h.append(t)});
   $('lays').innerHTML=LAYS[gP].map(([v,n])=>`<label><input type="radio" name="lay" value="${v}"${(gP?S.zLay:S.zVal)===v?' checked':''}><span class="ly l${v}">${'<i></i>'.repeat(gP?4:12)}</span><small>${n}</small></label>`).join('');
   $('gzT').textContent=gSel<0?'':`Ora tocca la casella con cui scambiare ${slot((gP?S.zOS:S.zOV)[gSel])}.`;
-  $('gzF').hidden=!gP;$('gzA').disabled=S.zA[gP];$('gzA').style.opacity=S.zA[gP]?.4:1;const O=gP?S.zOS:S.zOV,D=gP?DEF.zOS:DEF.zOV;$('gzO').hidden=O.join()===D.join();
+  $('gzF').hidden=!gP;{const f=S.zA[gP]&&JSON.stringify(S.zRef[gP])===JSON.stringify(refNow(gP));$('gzA').textContent=gP?'Allinea alle icone':'Posizione automatica';$('gzA').disabled=f;$('gzA').style.opacity=f?.4:1}const O=gP?S.zOS:S.zOV,D=gP?DEF.zOS:DEF.zOV;$('gzO').hidden=O.join()===D.join();
 }
 document.querySelectorAll('[name=gp]').forEach(e=>e.addEventListener('change',()=>{gP=+e.value;gSel=-1;drawGz()}));
 $('lays').addEventListener('change',e=>{gridChange(()=>S[gP?'zLay':'zVal']=e.target.value);save();drawGz()});
-$('gzA').onclick=()=>{gridChange(()=>S.zA[gP]=true);save();drawGz()};$('gzF').onclick=()=>{gridChange(()=>{S.zA[1]=false;S.zS=[4,100]});save();drawGz()};
+$('gzA').onclick=()=>{gridChange(()=>{S.zA[gP]=true;S.zRef[gP]=refNow(gP)});save();drawGz()};$('gzF').onclick=()=>{gridChange(()=>{S.zA[1]=false;S.zS=[4,100]});save();drawGz()};
 $('gzO').onclick=()=>{if(gP)S.zOS=[...DEF.zOS];else S.zOV=[...DEF.zOV];gSel=-1;save();drawGz()};
 $('gz').addEventListener('click',e=>{const i=e.target.closest('[data-i]')?.dataset.i;if(i===undefined)return;const O=gP?S.zOS:S.zOV;if(gSel<0)gSel=+i;else{[O[gSel],O[+i]]=[O[+i],O[gSel]];gSel=-1;save()}drawGz()});
 {let d=null;const h=$('gz');
  h.addEventListener('pointerdown',e=>{const t=e.target.closest('.gh');if(!t)return;e.preventDefault();const m=met(),R=region(gP).map(v=>v/m.h*100);d={id:e.pointerId,i:+t.dataset.h,R,y:e.clientY};try{h.setPointerCapture(e.pointerId)}catch{}h.classList.add('dr')});
- h.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const v=d.R[d.i]+(e.clientY-d.y)/h.clientHeight*100,R=[...d.R],min=gP?10:15,top=gP?S.barH:S.barH+8;R[d.i]=Math.round(10*(d.i?Math.max(R[0]+min,Math.min(100,v)):Math.max(top,Math.min(R[1]-min,v))))/10;gridChange(()=>{S.zA[gP]=false;S[gP?'zS':'zV']=R},false);cancelAnimationFrame(raf);raf=requestAnimationFrame(drawGz)});
+ h.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;let v=d.R[d.i]+(e.clientY-d.y)/h.clientHeight*100;if(gP){const G=geo(1),H=HU();for(let r=0;r<=G.hi+1;r++){const l=(G.y0+r*G.rh)/H*100;if(Math.abs(l-v)<1.1){v=l;break}}}const R=[...d.R],min=gP?10:15,top=gP?S.barH:S.barH+8;R[d.i]=Math.round(10*(d.i?Math.max(R[0]+min,Math.min(100,v)):Math.max(top,Math.min(R[1]-min,v))))/10;gridChange(()=>{S.zA[gP]=false;S[gP?'zS':'zV']=R},false);cancelAnimationFrame(raf);raf=requestAnimationFrame(drawGz)});
  const end=e=>{if(d&&e.pointerId===d.id){d=null;h.classList.remove('dr');refit();save();drawGz()}};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)}
 
 let tt=0;
