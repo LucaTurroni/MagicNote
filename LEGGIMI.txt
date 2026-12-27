@@ -9,9 +9,13 @@ Carica su GitHub i file modificati e aumenta il numero in version.js, nello stes
 Al primo avvio con internet l'app scarica la nuova versione e si ricarica da sola.
 Impostazioni, immagini e disegni restano salvati, separati da quelle di Magicard.
 
+USCIRE DAL TRUCCO
+Tieni premuto per un secondo il quadrato delle app recenti, in basso.
+Con la barra a gesti tieni premuta la lineetta. Senza barra, l'orologio in alto.
+
 I TUOI DISEGNI
 La nota mostra solo il disegno. Servono tutte le 52 carte: se ne manca una, l'app lo ricorda prima del trucco.
-In Disegni premi "Crea il file disegni.json" e carica quel file nella radice del repository, accanto a index.html.
+In I miei disegni (Nota magica > Il mio disegno) premi "Crea il file disegni.json" e carica quel file nella radice del repository, accanto a index.html.
 Non serve cambiare version.js: i disegni compaiono dal secondo avvio con internet.
 
 LE TUE HOME
