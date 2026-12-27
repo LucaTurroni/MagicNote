@@ -17,7 +17,11 @@ LE TUE HOME
 In Salva la mia Home salva la Home con un nome, premi "Crea il file home.json" e caricalo nello stesso posto.
 Poi la scegli da quell'elenco su qualsiasi telefono.
 
-Gli zip degli aggiornamenti non contengono disegni.json e home.json, quindi non li sovrascrivono.
+LE TUE ICONE
+In Icone crea o importa la tua raccolta, premi "Crea il file icone.json" e caricalo nello stesso posto.
+Poi quelle icone fanno parte dell'app su qualsiasi telefono.
+
+Gli zip degli aggiornamenti non contengono disegni.json, home.json e icone.json, quindi non li sovrascrivono.
 
 Altri componenti, licenza MIT: heic2any (Alex Corvi, include libheif, LGPL), UTIF.js (Photopea), pako (MIT e Zlib).
 Carte: Vector Playing Cards di Byron Knoll, pubblico dominio.
