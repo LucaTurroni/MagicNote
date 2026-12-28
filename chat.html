@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15171c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%235b5bd6'/%3E%3Cpath d='M12 13h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H22l-8 6v-6h-2a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f3f3f7;--hd:#fff;--ink:#1d1e24;--mut:#70727e;--me:#5b5bd6;--meI:#fff;--ot:#fff;--ln:#0000000f}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0e12;--hd:#15171c;--ink:#ededf2;--mut:#9294a1;--me:#5353c4;--ot:#20222a;--ln:#ffffff12}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 16px/1.4 system-ui,-apple-system,Roboto,sans-serif}
+button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+header{flex:none;display:flex;align-items:center;gap:12px;padding:calc(9px + env(safe-area-inset-top)) 10px 9px 16px;background:var(--hd);border-bottom:1px solid var(--ln)}
+#av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--me);color:#fff;font-weight:600;font-size:18px}
+#nm{font-weight:600;line-height:1.25}#st{font-size:13px;color:var(--mut);line-height:1.3}header div{flex:1;min-width:0}
+#dl{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:var(--mut)}svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ls{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px}#ls::before{content:"";margin-top:auto}
+.m{max-width:80%;padding:8px 12px 6px;border-radius:18px 18px 18px 5px;background:var(--ot);align-self:flex-start;overflow-wrap:anywhere;box-shadow:0 1px 1px #0000000d}
+.m.me{align-self:flex-end;background:var(--me);color:var(--meI);border-radius:18px 18px 5px 18px}
+.m small{float:right;display:flex;align-items:center;gap:4px;margin:7px 0 0 12px;font-size:11.500px;opacity:.75;line-height:1}.m svg{width:17px;height:12px;stroke-width:1.800}.m.ok small{opacity:1}.m.ok svg{color:#8ff0c4}
+form{flex:none;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--ot);color:var(--ink);font:inherit;outline:0;box-shadow:0 1px 1px #0000000d}input:focus-visible{box-shadow:0 0 0 2px var(--me)}
+form button{flex:none;width:48px;height:48px;border-radius:50%;background:var(--me);color:#fff;display:grid;place-items:center}form svg{width:22px;height:22px}
+#no{margin:auto;padding:30px;text-align:center;color:var(--mut);max-width:340px}
+</style>
+</head>
+<body>
+<header><span id="av"></span><div><p id="nm" style="margin:0"></p><p id="st" style="margin:0" aria-live="polite"></p></div><button id="dl" type="button" aria-label="Svuota la chat"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg></button></header>
+<div id="ls" role="log"></div>
+<form id="fm"><input id="tx" type="text" maxlength="80" placeholder="Messaggio" aria-label="Messaggio" autocomplete="off" autocapitalize="off" enterkeyhint="send"><button type="submit" aria-label="Invia"><svg viewBox="0 0 24 24"><path d="M5 12L4 4.500 20.500 12 4 19.500zM5 12h8"/></svg></button></form>
+<script>
+{
+/* ---------- Collegamento tra app e complice ----------
+   Due server pubblici MQTT usati insieme: basta che uno risponda. I messaggi sono cifrati (AES-GCM) con la chiave
+   contenuta nel link; anche il nome del canale deriva dalla chiave, quindi i server vedono solo dati illeggibili. */
+const SRV=/*@srv*/['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'],TE=new TextEncoder(),TD=new TextDecoder();
+const b64u=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const newKey=()=>b64u(crypto.getRandomValues(new Uint8Array(16)));
+// Un collegamento MQTT 3.1.1 ridotto all'essenziale.
+function mqtt(url,sub,onMsg,onUp){
+  let ws=null,up=false,dead=false,last=0,wait=800,tm=0,buf=new Uint8Array(0);
+  const str=s=>{const b=TE.encode(s);return[b.length>>8,b.length&255,...b]},pk=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+  const set=v=>{if(up!==v){up=v;onUp()}};
+  function open(){
+    if(dead)return;clearTimeout(tm);let w;try{w=ws=new WebSocket(url,'mqtt')}catch{return again()}w.binaryType='arraybuffer';buf=new Uint8Array(0);last=Date.now();
+    w.onopen=()=>w.send(pk(0x10,[...str('MQTT'),4,2,0,30,...str('mw'+Math.random().toString(36).slice(2,14))]));
+    w.onmessage=e=>{if(w!==ws)return;last=Date.now();const d=new Uint8Array(e.data),j=new Uint8Array(buf.length+d.length);j.set(buf);j.set(d,buf.length);buf=j;while(take());};
+    w.onclose=w.onerror=()=>{if(w===ws)again()};
+  }
+  function again(){const w=ws;ws=null;set(false);if(w){w.onclose=w.onerror=w.onmessage=null;try{w.close()}catch{}}if(dead)return;clearTimeout(tm);tm=setTimeout(open,wait);wait=Math.min(6000,wait*1.7)}
+  function take(){
+    if(buf.length<2)return false;let n=0,m=1,i=1,b;do{if(i>=buf.length||i>4)return false;b=buf[i++];n+=(b&127)*m;m*=128}while(b&128);if(buf.length<i+n)return false;
+    const t=buf[0]>>4,q=buf[0]>>1&3,p=buf.slice(i,i+n);buf=buf.slice(i+n);
+    if(t===2){if(p[1]){again();return false}ws.send(pk(0x82,[0,1,...str(sub),0]))}
+    else if(t===9){wait=800;set(true)}
+    else if(t===3){const o=2+(p[0]<<8|p[1])+(q?2:0);onMsg(p.slice(o))}
+    return true;
+  }
+  const beat=setInterval(()=>{if(!ws)return;if(Date.now()-last>32000)return again();if(up)try{ws.send(pk(0xc0,[]))}catch{}},12000);
+  open();
+  return{get up(){return up},send(topic,b){if(!up)return false;try{ws.send(pk(0x30,[...str(topic),...b]));return true}catch{return false}},
+    wake(){if(!up){wait=800;again()}else if(Date.now()-last>20000)again()},close(){dead=true;clearTimeout(tm);clearInterval(beat);const w=ws;ws=null;up=false;if(w){w.onclose=w.onerror=w.onmessage=null;try{w.close()}catch{}}}};
+}
+// side: 'app' o 'chat'. Ogni lato ascolta il canale dell'altro.
+async function link(key,side,onMsg,onUp=()=>{}){
+  const raw=unb(key),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']),h=new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array([...TE.encode('canale'),...raw])));
+  const t='mw/'+[...h.slice(0,16)].map(b=>b.toString(16).padStart(2,'0')).join('')+'/',mine=t+side,other=t+(side==='app'?'chat':'app');
+  const got=async b=>{try{const o=JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))));if(Math.abs(Date.now()-o.n)<6e5)onMsg(o)}catch{}};
+  const C=SRV.map(u=>mqtt(u,other,got,()=>onUp(L.up)));
+  const L={get up(){return C.some(c=>c.up)},async send(o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,TE.encode(JSON.stringify({...o,n:Date.now()})))),b=[...iv,...c];return C.map(x=>x.send(mine,b)).some(Boolean)},wake(){C.forEach(c=>c.wake())},close(){C.forEach(c=>c.close())}};
+  return L;
+}
+
+const $=id=>document.getElementById(id),two=n=>String(n).padStart(2,'0'),hm=(d=new Date())=>two(d.getHours())+':'+two(d.getMinutes());
+let h=location.hash.slice(1);try{if(h)localStorage.setItem('chat',h);else h=localStorage.getItem('chat')||''}catch{}
+const[key,nm='']=h.split('.');let name='Luca';try{name=decodeURIComponent(nm)||name}catch{}
+$('nm').textContent=name;$('av').textContent=name[0].toUpperCase();
+const TK={w:'<path d="M9 1.500a4.500 4.500 0 1 0 .01 0M9 3.500V6l1.500 1"/>',s:'<path d="M4 6.500l3 3 6-7"/>',r:'<path d="M1.500 6.500l3 3 6-7M8 8.500l1 1 6-7"/>'};
+const add=(t,me,at=hm())=>{const e=document.createElement('div');e.className='m'+(me?' me':'');e.append(t);const s=document.createElement('small');s.textContent=at;e.append(s);$('ls').append(e);$('ls').scrollTop=1e9;return e};
+const tick=(e,k,l)=>{let s=e.querySelector('svg');if(!s){e.querySelector('small').insertAdjacentHTML('beforeend','<svg viewBox="0 0 17 12"></svg>');s=e.querySelector('svg')}s.innerHTML=TK[k];s.setAttribute('aria-label',l)};
+let L=null,cur=null,seen=0,on=false,was='';
+const status=()=>{const live=on&&Date.now()-seen<40000;$('st').textContent=!L?.up?'connessione…':live?'online':was?`ultimo accesso alle ${was}`:'non in linea'};
+// La parola si rimanda finché l'app non conferma: così non si perde se la linea cade o se è stata scritta un attimo prima.
+async function push(m){if(cur!==m||m.done)return;if(Date.now()-m.at>12e4){cur=null;return}if(await L.send({t:'w',i:m.i,x:m.x})&&!m.done)tick(m.e,'s','Inviato');clearTimeout(m.tm);m.tm=setTimeout(()=>push(m),2500)}
+$('fm').onsubmit=e=>{e.preventDefault();const x=$('tx').value.trim();if(!x||!L)return;$('tx').value='';$('tx').focus();const m={x,i:Math.random().toString(36).slice(2,10),at:Date.now(),e:add(x,true)};tick(m.e,'w','In attesa');cur=m;push(m)};
+$('dl').onclick=()=>{$('ls').textContent='';cur=null};
+(async()=>{
+  try{if(unb(key).length!==16)throw 0}catch{$('ls').innerHTML='<p id="no">Questo indirizzo non è completo. Apri il link ricevuto dall\'app.</p>';$('fm').hidden=$('dl').hidden=true;$('nm').textContent='Chat';return}
+  add('Allora ci vediamo dopo?',false,'');add('Sì, ti scrivo io appena sono pronto',true,'');document.querySelectorAll('.m small').forEach(s=>s.remove());
+  L=await link(key,'chat',o=>{
+    if(o.t==='s'){seen=Date.now();if(on&&!o.on)was=hm();on=!!o.on;status()}
+    if(o.t==='k'&&cur?.i===o.i){cur.done=true;clearTimeout(cur.tm);cur.e.classList.add('ok');tick(cur.e,'r','Letto')}
+  },up=>{status();if(up){L?.send({t:'h'});if(cur)push(cur)}});
+  L.send({t:'h'});setInterval(()=>{if(!document.hidden)L.send({t:'h'});status()},15000);status();
+  const wk=()=>{if(!document.hidden){L.wake();L.send({t:'h'})}};document.addEventListener('visibilitychange',wk);addEventListener('online',wk);
+})();
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>
