@@ -2,13 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Scatti</title>
+<title>&#8203;</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scatti">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230f8b8d'/%3E%3Crect x='10' y='14' width='20' height='24' rx='4' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M18 9h16a4 4 0 0 1 4 4v17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f4f4f6;--mut:#a3a3a9;--fld:#242427;--ln:#26262a;--blu:#4a9bff;--red:#f0304a;--ac:#37b6b8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -17,12 +17,12 @@ p,h1{margin:0}button{border:0;background:none;color:inherit;font:inherit;padding
 svg{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ic{width:44px;height:44px;display:grid;place-items:center;flex:none;position:relative}.ic svg{width:26px;height:26px}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
-.hd{display:flex;align-items:center;height:52px;padding:0 6px 0 16px}.hd h1{flex:1;font-size:25px;font-weight:700;letter-spacing:-.045em}.hd h1::first-letter{color:var(--ac)}
+.hd{display:flex;align-items:center;height:52px;padding:0 6px 0 16px}.hd h1{flex:1;font-size:25px;font-weight:700;letter-spacing:-.045em}
 #bell i{position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);background:transparent}#bell.net i{background:var(--mut)}#bell.on i{background:var(--red)}
 nav{position:fixed;z-index:6;inset:auto 0 0;display:flex;justify-content:space-around;max-width:600px;margin:auto;height:calc(52px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--ln)}
-nav button{flex:1;display:grid;place-items:center}nav svg{width:27px;height:27px}nav .on svg{stroke-width:2.900}.av{display:block;border-radius:50%;background:center/cover var(--fld)}nav .av{width:28px;height:28px}nav .on .av{outline:2px solid var(--ink);outline-offset:1px}
+nav button{flex:1;display:grid;place-items:center}nav svg{width:27px;height:27px}nav .on svg{stroke-width:2.900}nav button:disabled{opacity:.28}nav .fr svg{width:25px;height:25px;stroke-width:2.300}.av{display:block;border-radius:50%;background:center/cover var(--fld)}nav .av{width:28px;height:28px}nav .on .av{outline:2px solid var(--ink);outline-offset:1px}
 main{max-width:600px;margin:auto}
-.st{display:flex;gap:14px;overflow-x:auto;padding:6px 14px 12px;scrollbar-width:none;border-bottom:1px solid var(--ln)}.st::-webkit-scrollbar{display:none}.st button{flex:none;width:72px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st .av{width:64px;height:64px;margin:4px auto 6px;outline:2px solid var(--ac);outline-offset:2px}.st .vis .av{outline-color:var(--ln)}
+.st{display:flex;gap:14px;overflow-x:auto;padding:6px 14px 12px;scrollbar-width:none;border-bottom:1px solid var(--ln)}.st::-webkit-scrollbar{display:none}.st button{flex:none;width:76px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st .av{width:64px;height:64px;margin:0 auto}.st .rg{display:block;width:74px;height:74px;margin:0 auto 6px;padding:5px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 34.500px,#0000 35px),linear-gradient(45deg,#ffc52e,#ff7a1f 45%,#ee2436)}.st .vis .rg{background:radial-gradient(circle,var(--bg) 0 35.500px,var(--ln) 36px)}
 .po header{display:flex;align-items:center;gap:10px;padding:10px 4px 10px 12px}.po header .av{width:34px;height:34px;flex:none}.po header div{flex:1;line-height:1.25}.po b{font-weight:600}.po small{color:var(--mut);font-size:12.500px}
 .im{position:relative;display:block;width:100%;background:var(--fld);overflow:hidden}.im img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.im img.ok{opacity:1}
 .ac{display:flex;padding:2px 4px 0}.ac u{flex:1}.ac .li svg{fill:var(--red);stroke:var(--red)}.tx{padding:0 14px 18px}.tx small{display:block;margin-top:3px;color:var(--mut);font-size:12.500px}
@@ -35,15 +35,15 @@ main{max-width:600px;margin:auto}
 .ld .im{animation:puls 1.100s infinite alternate}@keyframes puls{to{opacity:.45}}.sp{width:26px;height:26px;margin:18px auto;border-radius:50%;border:3px solid var(--ln);border-top-color:var(--mut);animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
 .er{padding:50px 30px;text-align:center;color:var(--mut)}.er button{margin-top:12px;color:var(--blu);font-weight:600;padding:10px}
 .pf{display:flex;align-items:center;gap:26px;padding:12px 18px}.pf>.av{width:84px;height:84px}.pf div{flex:1;display:flex;justify-content:space-between;text-align:center}.pf b{display:block;font-size:17px}
-#vw{position:fixed;inset:0;z-index:10;overflow-y:auto;background:var(--bg)}#vw .hd{padding-left:4px}#vw .hd h1{font-size:18px;letter-spacing:0}#vw .hd h1::first-letter{color:inherit}
+#vw{position:fixed;inset:0 0 calc(52px + env(safe-area-inset-bottom));z-index:5;overflow-y:auto;background:var(--bg)}#vw .hd{padding-left:4px}#vw .hd h1{font-size:18px;letter-spacing:0}
 #no{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:40px;text-align:center;background:var(--bg);color:var(--mut)}
 </style>
 </head>
 <body>
-<main id="p-home"><div class="top"><div class="hd"><h1>Scatti</h1><button class="ic" id="bell" type="button" aria-label="Notifiche"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/></svg><i></i></button></div></div><div class="st" id="st"></div><div id="fd"></div></main>
+<main id="p-home"><div class="top"><div class="hd"><button class="ic" type="button" aria-label="Nuovo" style="margin-left:-10px"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button><h1 aria-hidden="true"></h1><button class="ic" id="bell" type="button" aria-label="Notifiche"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/></svg><i></i></button></div></div><div class="st" id="st"></div><div id="fd"></div></main>
 <main id="p-cerca" hidden><div class="top"><div class="sr"><form id="fm" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="tx" type="search" maxlength="80" placeholder="Cerca" aria-label="Cerca" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="cl" type="button" aria-label="Svuota" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></form><button class="an" id="an" type="button" hidden>Annulla</button></div></div><div class="gr" id="ex"></div><div id="su" hidden></div><div id="rs" hidden></div></main>
-<main id="p-io" hidden><div class="top"><div class="hd"><h1 style="font-size:20px;letter-spacing:0">io.e.basta</h1></div></div><div class="pf"><span class="av" id="ioA"></span><div><span><b>24</b>scatti</span><span><b>186</b>seguaci</span><span><b>241</b>seguiti</span></div></div><div class="gr" id="ioG"></div></main>
-<nav><button type="button" data-p="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/></svg></button><button type="button" data-p="cerca" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button><button type="button" data-p="io" aria-label="Profilo"><span class="av" id="nvA"></span></button></nav>
+<main id="p-io" hidden><div class="top"><div class="hd"><h1 style="font-size:20px;letter-spacing:0">io.e.basta</h1></div></div><div class="pf"><span class="av" id="ioA"></span><div><span><b>24</b>post</span><span><b>186</b>seguaci</span><span><b>241</b>seguiti</span></div></div><div class="gr" id="ioG"></div></main>
+<nav><button class="fr" id="bk" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-p="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/></svg></button><button type="button" data-p="cerca" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button><button type="button" data-p="io" aria-label="Profilo"><span class="av" id="nvA"></span></button><button class="fr" id="fw" type="button" aria-label="Avanti"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
 <div id="vw" hidden></div>
 <script>
 {
@@ -130,37 +130,46 @@ function post(n=next()){
   const im=pic(n,1080,h);im.style.aspectRatio=`1080/${h}`;e.insertBefore(im,e.children[1]);ava(e.querySelector('.av'),NOMI.indexOf(u));let on=false,t=0;const c=()=>e.querySelector('.n').textContent=`${(l+on).toLocaleString('it-IT')} mi piace`,k=e.querySelector('.lk'),set=v=>{on=v;k.classList.toggle('li',on);c()};c();k.onclick=()=>set(!on);
   im.onclick=()=>{const z=performance.now();if(z-t<330){set(true);im.querySelector('.big')?.remove();im.insertAdjacentHTML('beforeend',`<svg class="big" viewBox="0 0 24 24">${HC}</svg>`)}t=z};return e}
 const cells=(g,n)=>{for(let i=0;i<n;i++){const v=i%12===2||i%12===6;g.append(pic(next(),v?300:360,v?600:360,v?'v':''))}};
-/* ---------- Pagine ---------- */
-let pg='';const pos={};
-function go(p,h=true){if(p===pg){scrollTo({top:0,behavior:'smooth'});if(p==='cerca')leave();return}pos[pg]=scrollY;pg=p;for(const k of['home','cerca','io'])$('p-'+k).hidden=k!==p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));scrollTo(0,pos[p]||0);more()}
-document.querySelector('nav').onclick=e=>{const p=e.target.closest('button')?.dataset.p;if(p)go(p)};
+/* ---------- Pagine ----------
+   Cronologia propria: le frecce in basso, e anche il tasto indietro del telefono, si muovono solo qui dentro. */
+let C={p:'home',m:'',y:0},B=[],F=[];
+function paint(){
+  const s=C;for(const k of['home','cerca','io'])$('p-'+k).hidden=k!==s.p;document.querySelectorAll('nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===s.p));$('bk').disabled=!B.length;$('fw').disabled=!F.length;
+  $('vw').hidden=s.m!=='v';if(s.m==='v'){if($('vw').firstChild!==s.node)$('vw').replaceChildren(s.node);$('vw').scrollTop=s.y||0}
+  if(s.p==='cerca'&&s.m!=='v'){only(s.m==='su'?'su':s.m==='rs'?'rs':'ex');$('an').hidden=!s.m;if(s.m!=='su')$('tx').blur();$('tx').value=s.x||'';$('cl').hidden=!s.x;if(s.m==='su')sugg();if(s.m==='rs')$('rs').replaceChildren(s.r.node)}
+  if(s.m!=='v')scrollTo(0,s.y||0);more()}
+const keep=()=>{C.y=C.m==='v'?$('vw').scrollTop:scrollY;if(C.m==='su')C.x=$('tx').value};
+function to(s){keep();B.push(C);if(B.length>60)B.shift();F=[];C={x:'',y:0,...s};paint()}
+const back=()=>{if(!B.length)return;keep();F.push(C);C=B.pop();paint()},fwd=()=>{if(!F.length)return;keep();B.push(C);C=F.pop();paint()};
+$('bk').onclick=back;$('fw').onclick=fwd;
+document.querySelector('nav').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(!p)return;if(p===C.p&&!C.m)return scrollTo({top:0,behavior:'smooth'});const o=[...B,C].filter(s=>s.p===p&&!s.m).at(-1);keep();to({p,m:'',y:p===C.p?0:o?.y||0})});
+// Il tasto indietro del telefono resta nella pagina: a ogni tocco si rimette un passo di riserva nella cronologia del browser.
+let guard=false;const arm=()=>{if(!guard){guard=true;try{history.pushState(1,'')}catch{}}};addEventListener('pointerdown',arm,true);addEventListener('popstate',()=>{try{history.pushState(1,'')}catch{}guard=false;back()});
 // Si aggiungono altre foto quando si arriva verso il fondo.
-function more(){if(innerHeight+scrollY<document.documentElement.scrollHeight-1400)return;if(pg==='home')for(let i=0;i<4;i++)$('fd').append(post());else if(pg==='cerca'&&!$('ex').hidden)cells($('ex'),24);else if(pg==='cerca'&&!$('rs').hidden&&res?.ok)cells($('rs').querySelector('.gr'),24);else return;requestAnimationFrame(more)}
+function more(){if(C.m==='v'||innerHeight+scrollY<document.documentElement.scrollHeight-1400)return;if(C.p==='home')for(let i=0;i<4;i++)$('fd').append(post());else if(C.p==='cerca'&&!C.m)cells($('ex'),24);else if(C.m==='rs'&&C.r.ok)cells(C.r.g,24);else return;requestAnimationFrame(more)}
 addEventListener('scroll',more,{passive:true});
-function view(n){const v=$('vw');v.replaceChildren(mk('top','<div class="hd"><button class="ic" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5.500L4.500 12l6.500 6.500"/></svg></button><h1>Scatti</h1></div>'),post(n),post(),post());v.hidden=false;v.scrollTop=0;v.querySelector('.ic').onclick=()=>history.back();history.pushState('v','')}
+function view(n){const v=document.createElement('div');v.append(mk('top','<div class="hd"><button class="ic" type="button" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5.500L4.500 12l6.500 6.500"/></svg></button><h1>Post</h1></div>'),post(n),post(),post());v.querySelector('.ic').onclick=back;to({p:C.p,m:'v',x:C.x,node:v})}
 document.addEventListener('click',e=>{const b=e.target.closest('.gr .im');if(b&&!b.closest('.ld')&&b.dataset.n)view(+b.dataset.n)});
 /* ---------- Ricerca: confermarla manda la parola all'app ----------
    Le foto dei risultati restano in caricamento finché l'app non conferma: quando compaiono, la parola è nella nota. */
-let L=null,cur=null,res=null,seen=0,on=false,HIS=[{x:'ricette veloci'},{x:'trekking'},{x:'idee balcone'}];
+let L=null,cur=null,seen=0,on=false,HIS=[{x:'ricette veloci'},{x:'trekking'},{x:'idee balcone'}];
 const LENS='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>',only=k=>{for(const i of['ex','su','rs'])$(i).hidden=i!==k};
-const enter=()=>{if($('an').hidden){$('an').hidden=false;history.pushState('s','')}only('su');sugg()};
-function leave(){if(cur&&!cur.done){clearTimeout(cur.tm);cur=null}$('tx').value='';$('tx').blur();$('cl').hidden=$('an').hidden=true;only('ex');scrollTo(0,0)}
+const enter=()=>{if(C.m!=='su')to({p:'cerca',m:'su',x:$('tx').value})};
+function leave(){if(cur&&!cur.done){clearTimeout(cur.tm);cur=null}to({p:'cerca',m:''})}
 function sugg(){
   const x=$('tx').value.trim(),s=$('su');$('cl').hidden=!x;s.textContent='';const row=(t,sub,h,fn)=>{const b=document.createElement('button');b.type='button';b.className='rw';b.innerHTML=`${h}<span>${esc(t)}${sub?`<small>${sub}</small>`:''}</span>`;b.onclick=fn;s.append(b);return b},q=`<span class="q">${LENS}</span>`;
-  if(!x){s.append(mk('tt','<span>Recenti</span>'));for(const h of HIS)row(h.x,'',q,()=>{$('tx').value=h.x;if(h.mio)search(h.x);else show(h.x,true)});return}
-  row(x,'',q,()=>search(x));const k=x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''),l=k.length;if(!k)return;row('#'+k,`${(l*7919%900+40).toLocaleString('it-IT')}.000 scatti`,'<span class="q" style="font-size:21px">#</span>',()=>search(x));
+  if(!x){s.append(mk('tt','<span>Recenti</span>'));for(const h of HIS)row(h.x,'',q,()=>{if(h.mio)search(h.x);else show(h.x,true)});return}
+  row(x,'',q,()=>search(x));const k=x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''),l=k.length;if(!k)return;row('#'+k,`${(l*7919%900+40).toLocaleString('it-IT')}.000 post`,'<span class="q" style="font-size:21px">#</span>',()=>search(x));
   [k+'.foto','il.'+k,k+'_ogni_giorno'].forEach((t,i)=>ava(row(t,['Foto e viaggi','Pagina personale','Community'][i],'<span class="av"></span>',()=>search(x)).firstChild,60+(l*7+i*13)%40))}
 function show(x,ok){
-  $('tx').blur();$('cl').hidden=false;only('rs');scrollTo(0,0);const r=res={x,ok:false},g=mk('gr'),s=mk('sp');$('rs').replaceChildren(mk('tabs','<span>Per te</span><span>Account</span><span>Tag</span>'),s,g);
-  $('rs').classList.add('ld');for(let i=0;i<12;i++)g.append(mk('im'+(i===2||i===6?' v':'')));
-  r.done=()=>{if(r.ok||res!==r)return;r.ok=true;$('rs').classList.remove('ld');s.remove();g.textContent='';cells(g,24)};r.fail=()=>{if(r.ok||res!==r)return;const e=mk('er','Impossibile caricare i risultati.<br><button type="button">Riprova</button>');e.querySelector('button').onclick=()=>search(x);$('rs').classList.remove('ld');$('rs').replaceChildren(e)};
-  if(ok)setTimeout(r.done,500);return r}
-function search(x){x=x.trim();if(!x||!L)return;$('tx').value=x;HIS=[{x,mio:true},...HIS.filter(h=>h.x!==x)].slice(0,8);clearTimeout(cur?.tm);cur={x,i:Math.random().toString(36).slice(2,10),at:Date.now(),r:show(x)};push(cur)}
+  const n=mk('ld'),g=mk('gr'),s=mk('sp'),r={x,ok:false,node:n,g};n.append(mk('tabs','<span>Per te</span><span>Account</span><span>Tag</span>'),s,g);for(let i=0;i<12;i++)g.append(mk('im'+(i===2||i===6?' v':'')));
+  r.done=()=>{if(r.ok)return;r.ok=true;n.classList.remove('ld');s.remove();g.textContent='';cells(g,24)};r.fail=()=>{if(r.ok)return;const e=mk('er','Impossibile caricare i risultati.<br><button type="button">Riprova</button>');e.querySelector('button').onclick=()=>search(x);n.classList.remove('ld');n.replaceChildren(e)};
+  to({p:'cerca',m:'rs',x,r});if(ok)setTimeout(r.done,500);return r}
+function search(x){x=x.trim();if(!x||!L)return;HIS=[{x,mio:true},...HIS.filter(h=>h.x!==x)].slice(0,8);clearTimeout(cur?.tm);cur={x,i:Math.random().toString(36).slice(2,10),at:Date.now(),r:show(x)};push(cur)}
 // Se l'app non sta aspettando la ricerca scade dopo 20 secondi, altrimenti dopo due minuti: una ricerca fatta per finta non arriva in ritardo.
 // La parola si rimanda finché l'app non conferma: così non si perde se la linea cade o se è stata cercata un attimo prima.
 async function push(m){if(cur!==m||m.done)return;if(Date.now()-m.at>(L.up&&!on?2e4:12e4)){cur=null;return m.r.fail()}await L.send({t:'w',i:m.i,x:m.x});if(m.done)return;clearTimeout(m.tm);m.tm=setTimeout(()=>push(m),2500)}
-$('tx').onfocus=enter;$('tx').oninput=sugg;$('fm').onsubmit=e=>{e.preventDefault();search($('tx').value)};$('cl').onclick=()=>{$('tx').value='';only('su');sugg();$('tx').focus()};$('an').onclick=()=>history.back();
-addEventListener('popstate',()=>{if(!$('vw').hidden){$('vw').hidden=true;return}if(!$('an').hidden)leave()});
+$('tx').onfocus=enter;$('tx').oninput=sugg;$('fm').onsubmit=e=>{e.preventDefault();search($('tx').value)};$('cl').onclick=()=>{enter();$('tx').value='';sugg();$('tx').focus()};$('an').onclick=leave;
 $('bell').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // Pallino sulla campanella: rosso, l'app aspetta la parola; grigio, collegato ma l'app non aspetta; assente, manca la connessione.
 const status=()=>{const live=!!L?.up&&on&&Date.now()-seen<40000;$('bell').classList.toggle('net',!!L?.up);$('bell').classList.toggle('on',live);document.documentElement.dataset.s=!L?.up?'giu':live?'attesa':'su'};
@@ -168,8 +177,8 @@ const status=()=>{const live=!!L?.up&&on&&Date.now()-seen<40000;$('bell').classL
   let h=location.hash.slice(1);try{if(h)localStorage.setItem('chat',h);else h=localStorage.getItem('chat')||''}catch{}const key=h.split('.')[0];
   try{if(unb(key).length!==16)throw 0}catch{document.body.append(Object.assign(mk('','Questo indirizzo non è completo.<br>Apri il link ricevuto dall\'app.'),{id:'no'}));return}
   const has=n=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=`foto${n}.jpg`});if(await has(1)){mine=1;(async()=>{while(mine<60&&await has(mine+1))mine++})()}
-  NOMI.slice(0,10).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="av"></span>${n}`;ava(b.firstChild,i);b.onclick=()=>{b.classList.add('vis');view(next())};$('st').append(b)});
-  ava($('nvA'),77);ava($('ioA'),77);for(let i=0;i<24;i++)$('ioG').append(pic(9000+i,360,360));go('home');
+  NOMI.slice(0,10).forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="rg"><span class="av"></span></span>${n}`;ava(b.querySelector('.av'),i);b.onclick=()=>{b.classList.add('vis');view(next())};$('st').append(b)});
+  ava($('nvA'),77);ava($('ioA'),77);for(let i=0;i<24;i++)$('ioG').append(pic(9000+i,360,360));paint();
   L=await link(key,'chat',o=>{
     if(o.t==='s'){seen=Date.now();on=!!o.on;status()}
     if(o.t==='k'&&cur?.i===o.i){cur.done=true;clearTimeout(cur.tm);cur.r.done()}
