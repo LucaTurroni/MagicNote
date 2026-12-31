@@ -20,7 +20,8 @@ Durante il trucco: nella prima schermata tieni premuto fermo sull'area del K. Si
 I preset danno sempre minuti non tondi. Le altre note hanno date automatiche dei giorni precedenti.
 
 DUE TRUCCHI DI FILA
-Nella nota aperta puoi scrivere, disegnare e cancellare. Tieni premuti i tre puntini per scegliere la data della prossima nota.
+Nella nota aperta puoi scrivere, disegnare e cancellare. Tieni premuti i tre puntini per scegliere la data: compare quando chiudi la nota.
+Se modifichi la nota senza scegliere una data, prende l'ora in cui la chiudi e la tiene finché non esci dal trucco.
 Le modifiche spariscono quando scorri di nuovo per scegliere una carta. La data resta.
 
 I TUOI DISEGNI
