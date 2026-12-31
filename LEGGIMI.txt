@@ -17,6 +17,11 @@ DATA E ORA DELLA NOTA
 Si scelgono in Nota magica > ingranaggio > Data e ora.
 Durante il trucco: nella prima schermata tieni premuto fermo sull'area del K. Si apre una finta app delle sveglie con le stesse scelte.
 "Fissa adesso" blocca data e ora di quel momento.
+I preset danno sempre minuti non tondi. Le altre note hanno date automatiche dei giorni precedenti.
+
+DUE TRUCCHI DI FILA
+Nella nota aperta puoi scrivere, disegnare e cancellare. Tieni premuti i tre puntini per scegliere la data della prossima nota.
+Le modifiche spariscono quando scorri di nuovo per scegliere una carta. La data resta.
 
 I TUOI DISEGNI
 La nota mostra solo il disegno. Servono tutte le 52 carte: se ne manca una, l'app lo ricorda prima del trucco.
