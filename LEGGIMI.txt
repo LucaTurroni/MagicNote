@@ -24,6 +24,11 @@ Nella nota aperta puoi scrivere, disegnare e cancellare. Tieni premuti i tre pun
 Se modifichi la nota senza scegliere una data, prende l'ora in cui la chiudi e la tiene finché non esci dal trucco.
 Le modifiche spariscono quando scorri di nuovo per scegliere una carta. La data resta.
 
+NOTA VUOTA
+Nel trucco tocca un'icona del dock: il segnale passa a una tacca e la nota magica si apre in bianco, per disegnarla davanti a tutti.
+Dopo averla aperta il segnale torna pieno e gli scorrimenti scelgono di nuovo valore e seme. Per annullare tocca di nuovo il dock.
+Le istruzioni complete, con esempi, sono nell'app: il punto interrogativo in alto.
+
 I TUOI DISEGNI
 La nota mostra solo il disegno. Servono tutte le 52 carte: se ne manca una, l'app lo ricorda prima del trucco.
 In I miei disegni (Nota magica > Il mio disegno) premi "Crea il file disegni.json" e carica quel file nella radice del repository, accanto a index.html.
